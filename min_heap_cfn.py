@@ -9,6 +9,7 @@ class MinHeapCFN:
     '''
     def __init__(self):
         self.arr = []
+        self.size = 0
 
     '''
     This function pushes a CFN to the MinHeapCFN. Inserts to end of array and then percolates up.
@@ -18,10 +19,12 @@ class MinHeapCFN:
 
         # percolate up, swaps parent and child if parent > child, then updates index
         i = len(self.arr) - 1
-        while i > 0 and self.arr[(i - 1) // 2].freq > self.arr[i].freq:
+        while (i > 0) and (self.arr[(i - 1) // 2].freq > self.arr[i].freq):
             self.arr[i], self.arr[(i - 1) // 2] = self.arr[(i - 1) // 2], self.arr[i]
 
             i = (i - 1) // 2
+
+        self.size += 1
 
     '''
     This function pops the minimum CFN from the MinHeapCFN. Swaps last element with root and then percolates down.
@@ -40,9 +43,9 @@ class MinHeapCFN:
             left_idx = 2 * i + 1
             right_idx = 2* i + 2
 
-            if left_idx < n and self.arr[left_idx].freq < self.arr[min_idx].freq:
+            if (left_idx < n) and (self.arr[left_idx].freq < self.arr[min_idx].freq):
                 min_idx = left_idx
-            if right_idx < n and self.arr[right_idx].freq < self.arr[min_idx].freq:
+            if (right_idx < n) and (self.arr[right_idx].freq < self.arr[min_idx].freq):
                 min_idx = right_idx
 
             if min_idx != i:
@@ -51,6 +54,7 @@ class MinHeapCFN:
             else:
                 break
 
+        self.size -= 1
         return cfn_to_return
 
 # MH = MinHeapCFN()
