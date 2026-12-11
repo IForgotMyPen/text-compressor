@@ -1,21 +1,17 @@
-from character_frequency_node import CharacterFrequencyNode as CFN # abbreviated "CFN" or "cfn" in this file
+from node import Node
 
 '''
-This class is a min-heap implementation specifically for character frequency nodes (CFNs).
+MinHeap class for Huffman Tree encoding/decoding.
 '''
-class MinHeapCFN:
-    '''
-    This constructor initializes the array of CFNs for the MinHeapCFN.
-    '''
-    def __init__(self):
-        self.arr = []
-        self.size = 0
+class MinHeap:
+    arr = []
+    size = 0
 
     '''
-    This function pushes a CFN to the MinHeapCFN. Inserts to end of array and then percolates up.
+    This function pushes a Node to the MinHeap. Inserts to end of array and then percolates up.
     '''
-    def heappush(self, cfn):
-        self.arr.append(cfn)
+    def heappush(self, node):
+        self.arr.append(node)
 
         # percolate up, swaps parent and child if parent > child, then updates index
         i = len(self.arr) - 1
@@ -27,11 +23,11 @@ class MinHeapCFN:
         self.size += 1
 
     '''
-    This function pops the minimum CFN from the MinHeapCFN. Swaps last element with root and then percolates down.
+    This function pops the minimum None from the MinHeap. Swaps last element with root and then percolates down.
     '''
     def heappop(self):
         # store root to return, move last element to root, then remove last element
-        cfn_to_return = self.arr[0]
+        node_to_return = self.arr[0]
         self.arr[0] = self.arr[-1]
         self.arr.pop(-1)
 
@@ -55,17 +51,5 @@ class MinHeapCFN:
                 break
 
         self.size -= 1
-        return cfn_to_return
-
-# MH = MinHeapCFN()
-# MH.heappush(CFN('a', 34))
-# MH.heappush(CFN('a', 123))
-# MH.heappush(CFN('a', 3))
-# MH.heappush(CFN('a', 35))
-# MH.heappush(CFN('b', 500))
-# MH.heappush(CFN('f', 12))
-# MH.heappush(CFN('z', 2))
-
-# for i in range(len(MH.arr)):
-#     popped = MH.heappop()
-#     print(f"{popped.char}, {popped.freq}")
+        return node_to_return
+    
